@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Client Reviews & Testimonials for Profenaa Infotech. See what our clients say about our services.">
+    <title>Client Reviews | Profenaa Infotech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <section class="section" id="reviews" style="padding-top: 140px;">
+        <h1 class="section-title">What Our Clients Say</h1>
+        <p class="section-subtitle">Real feedback from real clients who trusted us with their digital transformation.</p>
+
+        <div class="reviews-container">
+            <div class="review-card fade-in-up">
+                <div class="review-stars">★★★★★</div>
+                <p>"Profenaa Infotech delivered high-quality products ahead of schedule. Their communication and support throughout the project were excellent. Highly recommended!"</p>
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya Narayanan">
+                <h3>Ms. Priya Narayanan</h3>
+                <span class="role">CEO, TechStart India</span>
+            </div>
+
+            <div class="review-card featured fade-in-up stagger-1">
+                <div class="review-badge">Featured</div>
+                <div class="review-stars">★★★★★</div>
+                <p>"Profenaa Infotech provided outstanding service with innovative solutions and timely delivery. Their professional team ensured smooth communication and excellent support throughout the entire project."</p>
+                <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Anjali Sharma">
+                <h3>Ms. Anjali Sharma</h3>
+                <span class="role">Founder, DesignHub</span>
+            </div>
+
+            <div class="review-card fade-in-up stagger-2">
+                <div class="review-stars">★★★★★</div>
+                <p>"Working with Profenaa Infotech was a fantastic experience. Their team delivered exactly what we needed with excellent quality and professionalism. Highly recommended!"</p>
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Arjun Kumar">
+                <h3>Mr. Arjun Kumar</h3>
+                <span class="role">CTO, DataFlow Systems</span>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script>
+    fetch("navbar.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("navbar").innerHTML = data;
+    });
+    fetch("footer.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("footer").innerHTML = data;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+        observer.observe(el);
+    });
+    </script>
+</body>
+</html>

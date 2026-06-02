@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Our Clients - Profenaa Infotech has partnered with industry leaders like Mepco, TVS, CadOpt, and more.">
+    <title>Our Clients | Profenaa Infotech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <section class="section" id="clients" style="padding-top: 140px;">
+        <h1 class="section-title">Our Clients</h1>
+        <p class="section-subtitle">We are proud to partner with leading organizations across various industries.</p>
+
+        <div class="clients-grid">
+            <div class="client fade-in-up">Mepco</div>
+            <div class="client fade-in-up stagger-1">TVS</div>
+            <div class="client fade-in-up stagger-2">CadOpt</div>
+            <div class="client fade-in-up stagger-3">LT</div>
+            <div class="client fade-in-up stagger-4">Kavin</div>
+            <div class="client fade-in-up stagger-5">Windcare</div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section class="stats-section" style="padding: 60px 6%;">
+        <div class="stats-grid" style="margin-top: 0;">
+            <div class="stat-item fade-in-up">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-item fade-in-up stagger-1">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat-item fade-in-up stagger-2">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item fade-in-up stagger-3">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Client Retention</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script>
+    fetch("navbar.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("navbar").innerHTML = data;
+    });
+    fetch("footer.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("footer").innerHTML = data;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+        observer.observe(el);
+    });
+    </script>
+</body>
+</html>

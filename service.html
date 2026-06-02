@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Profenaa Infotech Services - Web Development, Mobile Apps, UI/UX Design, SEO, Cloud Solutions, and Cyber Security.">
+    <title>Our Services | Profenaa Infotech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <section class="section" id="services" style="padding-top: 140px;">
+        <h1 class="section-title">Our Services</h1>
+        <p class="section-subtitle">Comprehensive digital solutions tailored to accelerate your business growth and digital presence.</p>
+
+        <div class="services-grid">
+            <div class="service-box fade-in-up">
+                <div class="service-icon">💻</div>
+                <h3>Web Development</h3>
+                <p>Modern responsive websites with fast performance, beautiful UI design, and SEO optimization for maximum online visibility.</p>
+                <span class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></span>
+            </div>
+
+            <div class="service-box fade-in-up stagger-1">
+                <div class="service-icon">📱</div>
+                <h3>Mobile Apps</h3>
+                <p>Android and iOS mobile application development using cutting-edge technologies and best practices for seamless user experience.</p>
+                <span class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></span>
+            </div>
+
+            <div class="service-box fade-in-up stagger-2">
+                <div class="service-icon">🎨</div>
+                <h3>UI / UX Design</h3>
+                <p>Creative user interface and smooth user experience design that improves customer engagement and drives business growth.</p>
+                <span class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></span>
+            </div>
+
+            <div class="service-box fade-in-up stagger-3">
+                <div class="service-icon">📈</div>
+                <h3>SEO Marketing</h3>
+                <p>Comprehensive SEO strategies to increase website traffic, improve search rankings, and boost online visibility effectively.</p>
+                <span class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></span>
+            </div>
+
+            <div class="service-box fade-in-up stagger-4">
+                <div class="service-icon">☁️</div>
+                <h3>Cloud Solutions</h3>
+                <p>Secure, scalable cloud integration and digital infrastructure services for reliable, high-performance applications.</p>
+                <span class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></span>
+            </div>
+
+            <div class="service-box fade-in-up stagger-5">
+                <div class="service-icon">🔒</div>
+                <h3>Cyber Security</h3>
+                <p>Advanced security solutions to protect your business data, infrastructure, and customer information from threats.</p>
+                <span class="service-arrow">Learn More <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="background: linear-gradient(135deg, var(--primary), var(--secondary)); text-align: center; padding: 80px 6%;">
+        <h2 style="color: white; font-size: 32px; margin-bottom: 20px; font-weight: 700;">Ready to Transform Your Business?</h2>
+        <p style="color: rgba(255,255,255,0.8); font-size: 18px; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">Let's discuss how our services can help you achieve your digital goals.</p>
+        <a href="contact.html" class="btn" style="background: white; color: var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <i class="fas fa-paper-plane"></i> Get a Free Quote
+        </a>
+    </section>
+
+    <div id="footer"></div>
+
+    <script>
+    fetch("navbar.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("navbar").innerHTML = data;
+    });
+    fetch("footer.html")
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("footer").innerHTML = data;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+        observer.observe(el);
+    });
+    </script>
+</body>
+</html>'''
